@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Logout | InvenTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6faff;
+      color: #333;
+    }
+
+    .header {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 12px;
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      height: 2px;
+      background: white;
+      position: absolute;
+      width: 0%;
+      left: 0;
+      bottom: -4px;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 120px);
+      text-align: center;
+    }
+
+    .main-content h2 {
+      font-size: 2rem;
+      color: #0072ff;
+      margin-bottom: 1rem;
+    }
+
+    .main-content p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .main-content a {
+      padding: 0.75rem 2rem;
+      background: #0072ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .main-content a:hover {
+      background: #005ecc;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      background: #0072ff;
+      color: white;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="images/logo.png" alt="InvenTrack Logo" />
+      <h1>InvenTrack</h1>
+    </div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="billing.html">Billing</a>
+      <a href="reports.html">Reports</a>
+      <a href="profit.html">Profit</a>
+      <a href="logout.html" class="active">Logout</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <h2>You have been successfully logged out!</h2>
+    <p>Thank you for using InvenTrack. See you again soon.</p>
+    <a href="index.html">Return to Dashboard</a>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 InvenTrack — Smart Inventory & Billing System</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profit | InvenTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6faff;
+      color: #333;
+    }
+
+    .header {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 12px;
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      height: 2px;
+      background: white;
+      position: absolute;
+      width: 0%;
+      left: 0;
+      bottom: -4px;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .main-content {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+      margin-bottom: 2rem;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #0072ff;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .stats div {
+      flex: 1 1 30%;
+      background: #e3f2fd;
+      margin: 10px;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stats h3 {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .stats p {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #0072ff;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 1rem;
+      background: #0072ff;
+      color: white;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="images/logo.png" alt="InvenTrack Logo" />
+      <h1>InvenTrack</h1>
+    </div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="billing.html">Billing</a>
+      <a href="reports.html">Reports</a>
+      <a href="profit.html" class="active">Profit</a>
+      <a href="logout.html">Logout</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="card">
+      <h2>Profit Summary</h2>
+      <div class="stats">
+        <div>
+          <h3>Total Revenue</h3>
+          <p>₹5,42,000</p>
+        </div>
+        <div>
+          <h3>Total Cost</h3>
+          <p>₹3,99,700</p>
+        </div>
+        <div>
+          <h3>Net Profit</h3>
+          <p>₹1,42,300</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Profit Trend</h2>
+      <canvas id="profitChart" height="100"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 InvenTrack — Smart Inventory & Billing System</p>
+  </footer>
+
+  <script>
+    const ctx = document.getElementById("profitChart").getContext("2d");
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+        datasets: [{
+          label: "Monthly Profit (₹)",
+          data: [12000, 15000, 21000, 18000, 22000, 24000, 30000],
+          backgroundColor: "#00b894",
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
